@@ -1,10 +1,12 @@
 ---
 layout: project
 title: "Super Sub Bros: Two Thrusters, One Mission"
+description: System Dynamics final groupwork, analysis of submersible
 technologies: MATLAB
+image: 
 ---
 
-For our MAE 3260 System Dynamics final group work, Jenny Wu and I studied how a dual-thruster underwater robot developed through Cornell Cup Robotics could make a controlled 90° turn. We modeled the robot's motion and used MATLAB to compare a timed thrust command with two feedback controllers.
+For our MAE 3260 System Dynamics final group work, we studied how a dual-thruster underwater robot developed through Cornell Cup Robotics could make a controlled 90° turn. We modeled the robot's motion and used MATLAB to compare a timed thrust command with two feedback controllers.
 
 ## Modeling forward motion and turning
 
@@ -16,17 +18,14 @@ A sustained thrust difference makes yaw rate approach a constant while heading k
 
 Proportional (P) control commands differential thrust from the heading error. Proportional–derivative (PD) control also subtracts a term proportional to yaw rate, which adds damping and slows the turn as the robot approaches the target.
 
-<figure>
-  <img src="{{ '/assets/images/mae3260-pd-block-diagram.png' | relative_url }}" alt="PD block diagram feeding heading and yaw rate back to the differential thrust command" loading="lazy">
-  <figcaption>My PD controller diagram shows how heading error and yaw rate determine differential thrust.</figcaption>
-</figure>
+![Photo of prototype]({{ "/assets/images/mae3260-pd-block-diagram.png" | relative_url }}){: .block-image-l style="width: 550px"}
 
 ## Simulating a 90° turn
 
-<figure>
-  <img src="{{ '/assets/images/mae3260-heading-response.png' | relative_url }}" alt="Simulated headings approaching 90 degrees. P control oscillates, PD settles sooner, and the open-loop response approaches the target gradually." loading="lazy">
-  <figcaption>MATLAB comparison of the three heading responses. Plot by Jenny Wu.</figcaption>
-</figure>
+![Photo of prototype]({{ "/assets/images/mae3260-heading-response.png" | relative_url }}){: .block-image-l style="width: 550px"}
+
+MATLAB comparison of the three heading responses. Plot by Jenny Wu.
+
 
 | Control method | Rise time (s) | Settling time (s) | Overshoot |
 | --- | ---: | ---: | ---: |
