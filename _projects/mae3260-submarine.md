@@ -3,7 +3,7 @@ layout: project
 title: "Super Sub Bros: Two Thrusters, One Mission"
 description: System Dynamics final groupwork, analysis of submersible
 technologies: MATLAB
-image: 
+image: /assets/images/xplorer.png
 ---
 
 For our MAE 3260 System Dynamics final group work, we studied how a dual-thruster underwater robot developed through Cornell Cup Robotics could make a controlled 90° turn. We modeled the robot's motion and used MATLAB to compare a timed thrust command with two feedback controllers.
@@ -24,7 +24,7 @@ Proportional (P) control commands differential thrust from the heading error. Pr
 
 ![Photo of prototype]({{ "/assets/images/mae3260-heading-response.png" | relative_url }}){: .block-image-l style="width: 550px"}
 
-MATLAB comparison of the three heading responses. Plot by Jenny Wu.
+MATLAB comparison of the three heading responses. 
 
 
 | Control method | Rise time (s) | Settling time (s) | Overshoot |

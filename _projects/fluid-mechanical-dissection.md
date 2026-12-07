@@ -7,6 +7,7 @@ image: /assets/images/exploded_FMD.png
 
 For MAE 3230, my group will take apart a device, identify its fluid-mechanical components, and examine how fluid flow affects how it works.
 <br>
+<br>
 
 ## Project video
 
