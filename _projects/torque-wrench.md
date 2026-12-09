@@ -2,6 +2,7 @@
 layout: project
 title: Torque Wrench Redesign
 description: Beam analysis, material selection, and finite element analysis for MAE 3270
+image:
 technologies: MATLAB, Autodesk Fusion, ANSYS
 ---
 
@@ -15,13 +16,14 @@ I modeled the handle as a uniform, linear-elastic cantilever. The force acts acr
 
 With width *h* and thickness *b*, the section moment of inertia is *I* = *bh*³/12 = 0.00379688 in⁴. The root bending stress is *T*(*h*/2)/*I*, and the load-point deflection is *FL*³/(3*EI*). For the crack check, *K* = 1.12σ√(π*a*) = 14.12 ksi√in. The fully reversed bending stress has zero mean and an amplitude equal to the peak nominal stress.
 
-| Metric | Baseline beam result | Requirement |
-| --- | ---: | --- |
-| Peak nominal tensile stress | 35.56 ksi | Reference for hand-to-FEM comparison |
-| Load-point deflection | 0.4214 in | ≥ 1.00 in · Fail |
-| Static strength safety factor | 10.41 | ≥ 2.00 · Pass |
-| Fracture safety factor | 1.06 | ≥ 2.00 · Fail |
-| Fatigue safety factor | 4.22 | ≥ 1.50 · Pass |
+| Metric | Beam model | Target | Status |
+| --- | --- | --- | --- |
+| Peak tensile stress (ksi) | 35.56 | — | — |
+| Load-point deflection (in) | 0.4214 | ≥ 1.00 | Fail |
+| Static strength factor | 10.41 | ≥ 2.00 | Pass |
+| Fracture safety factor | 1.06 | ≥ 2.00 | Fail |
+| Fatigue safety factor | 4.22 | ≥ 1.50 | Pass |
+{: .torque-results}
 
 The handle-only estimate is 1.044 lb and $6.26 in raw material. The assignment’s M42 record lists the alloy as recyclable, with average machinability and acceptable freshwater corrosion resistance.
 
@@ -29,10 +31,11 @@ The handle-only estimate is 1.044 lb and $6.26 in raw material. The assignment�
 
 **Pending baseline ANSYS solve.** Add stress and load-direction displacement plots with units, a peak stress marker, and the load-point probe location.
 
-| Metric | Beam model | ANSYS | Difference relative to beam model |
-| --- | ---: | ---: | ---: |
-| Peak tensile normal stress | 35.56 ksi | Pending | Pending |
-| Load-point deflection | 0.4214 in | Pending | Pending |
+| Metric | Beam model | FEM | Difference (%) |
+| --- | --- | --- | --- |
+| Peak tensile stress (ksi) | 35.56 | Pending | Pending |
+| Load-point deflection (in) | 0.4214 | Pending | Pending |
+{: .torque-results}
 
 ### Comparison of beam and FEM results
 
@@ -50,13 +53,14 @@ Increasing the moment arm increases beam deflection with its square at fixed tor
 
 Aged 18Ni(250) maraging steel is the preliminary candidate because it combines high yield strength with fracture toughness. The room-temperature screening values are 195.3 GPa for Young’s modulus, 0.308 for Poisson’s ratio, 1,696 MPa for yield strength, and 110 MPa√m for fracture toughness. The fatigue strength and the grade and condition used in the final model are pending. [NIST material data, Table 4.2](https://www.govinfo.gov/content/pkg/GOVPUB-C13-7d223297ef99e3640463d317900f95c9/pdf/GOVPUB-C13-7d223297ef99e3640463d317900f95c9.pdf#page=50)
 
-| Metric | Preliminary beam result | Requirement |
-| --- | ---: | ---: |
-| Peak nominal tensile stress | 29.63 ksi | Used in analytical safety checks |
-| Load-point deflection | 1.215 in | ≥ 1.00 in |
-| Static strength safety factor | 8.30 | ≥ 2.00 |
+| Metric | Beam model | Target |
+| --- | --- | --- |
+| Peak tensile stress (ksi) | 29.63 | — |
+| Load-point deflection (in) | 1.215 | ≥ 1.00 |
+| Static strength factor | 8.30 | ≥ 2.00 |
 | Fracture safety factor | 8.51 | ≥ 2.00 |
-| Fatigue safety factor | Pending fatigue data | ≥ 1.50 |
+| Fatigue safety factor | Pending | ≥ 1.50 |
+{: .torque-results}
 
 The beam margins apply to the handle. A separate square-shaft torsion estimate at 600 in·lbf gives approximately 54.7 ksi shear and 94.7 ksi von Mises stress in the drive. This gives a preliminary drive yield factor of 2.60 and requires at least 142 ksi fully reversed fatigue strength for a 1.5 fatigue factor under the equivalent-stress screening model. The drive root and clamp region require FEM review.
 
@@ -72,14 +76,17 @@ The beam margins apply to the handle. A separate square-shaft torsion estimate a
 
 ### FEM results and requirements
 
-| Metric | Beam model | Improved FEM result | Requirement |
-| --- | ---: | ---: | --- |
-| Peak tensile normal stress and location | 29.63 ksi at the nominal root | Pending | Report global peak |
-| Load-direction deflection at handle end | 1.215 in | Pending | ≥ 1.00 in |
-| Deflection sensitivity at rated torque | 0.002025 in/(in·lbf) | Pending | Load-point deflection ÷ 600 in·lbf |
-| Static strength safety factor | 8.30 | Pending | ≥ 2.00 |
+| Metric | Beam model | FEM | Target |
+| --- | --- | --- | --- |
+| Peak tensile stress (ksi) | 29.63 | Pending | — |
+| Load-point deflection (in) | 1.215 | Pending | ≥ 1.00 |
+| Sensitivity [in/(in·lbf)] | 0.002025 | Pending | — |
+| Static strength factor | 8.30 | Pending | ≥ 2.00 |
 | Fracture safety factor | 8.51 | Pending | ≥ 2.00 |
-| Fatigue safety factor | Pending material data | Pending | ≥ 1.50 |
+| Fatigue safety factor | Pending | Pending | ≥ 1.50 |
+{: .torque-results}
+
+Sensitivity is the load-point deflection divided by the rated torque of 600 in·lbf.
 
 **Pending redesign comparison.** Report the difference from the beam model for stress and displacement. Check static strength using the resolved peak von Mises stress, fracture using tension normal to the assumed crack, and fatigue using the reversed-load stress amplitude. Record the governing location for each check.
 

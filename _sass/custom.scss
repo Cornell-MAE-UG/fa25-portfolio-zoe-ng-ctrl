@@ -200,4 +200,49 @@ footer {
   transform: translateX(-4px);
 }
 
+.torque-results {
+  width: 100%;
+  margin: 1rem 0 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    padding: 0.625rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid rgba($text-color, 0.16);
+  }
+
+  thead th {
+    background-color: rgba($text-color, 0.08);
+  }
+
+  td:not(:first-child) {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .torque-results {
+    table-layout: fixed;
+  }
+
+  .torque-results th,
+  .torque-results td {
+    padding: 0.5rem 0.375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .torque-results td:not(:first-child) {
+    white-space: normal;
+  }
+
+  .torque-results th:first-child {
+    width: 40%;
+  }
+}
+
 
