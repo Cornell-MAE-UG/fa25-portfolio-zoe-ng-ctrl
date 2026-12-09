@@ -7,13 +7,18 @@ Y = 1.12;
 baseline = struct('name',"M42 steel (assignment values)", ...
     'L',16,'h',0.45,'b',0.50,'E',32e6,'nu',0.29, ...
     'strength',370e3,'KIC',15e3,'fatigue',150e3,'rho',0.29,'price',6);
-% Preliminary candidate: room-temperature aged 18Ni(250), NIST Table 4.2.
-% Replace E, nu, strength, and KIC with the selected Granta values.
-% Enter fatigue amplitude at 1e5 cycles, R = -1. NaN means data pending.
-candidate = struct('name',"Aged 18Ni(250), preliminary", ...
-    'L',28,'h',0.45,'b',0.60,'E',195.3e9/6894.757,'nu',0.308, ...
-    'strength',1696e6/6894.757,'KIC',110e6/(6894.757*sqrt(0.0254)), ...
-    'fatigue',NaN,'rho',NaN,'price',NaN);
+% Source: Granta EduPack Level 3, Maraging steel, 250, maraged at 482 C.
+% Yield, KIC and fatigue are lower bounds. The modeled fatigue amplitude
+% range is 120-154 ksi at 1e5 cycles, R = -1. Price is the range midpoint.
+% UTS: 245 ksi. Elongation: 5-6%. Machining speed: 10 sfm.
+% Recyclable: yes. Functional recycling: no. Recycled supply fraction: 40%.
+% Corrosion resistance: acceptable in freshwater, limited use in saltwater.
+candidate = struct('name',"Maraging steel, 250, maraged at 482 C", ...
+    'L',28,'h',0.45,'b',0.60,'E',27.3e6,'nu',0.3165, ...
+    'strength',238e3,'KIC',109e3,'fatigue',120e3,'rho',0.286,'price',16.40);
+driveSide = 0.375;
+driveHeight = 0.500;
+rearOverhang = 0.300;
 % Optional converged FEM results for the improved design. Use global peaks.
 % For proportional reversal, fatigueEq may be set to the von Mises peak
 % as a first-pass equivalent alternating stress for a ductile alloy.
@@ -38,12 +43,21 @@ end
 
 % Independent rough drive check: Saint-Venant torsion of a square shaft.
 % This omits junction, short-drive and clamp effects.
-tau = T/(0.208*0.375^3);
+tau = T/(0.208*driveSide^3);
+driveEquivalent = sqrt(3)*tau;
 fprintf('\nSquare-drive torsion screen\n')
-fprintf('Shear = %.2f ksi, von Mises = %.2f ksi\n',tau/1e3,sqrt(3)*tau/1e3)
-fprintf('Yield / equivalent stress = %.2f\n',candidate.strength/(sqrt(3)*tau))
-fprintf('Fatigue amplitude needed for SF 1.5 = %.2f ksi (von Mises screen)\n',1.5*sqrt(3)*tau/1e3)
-fprintf('Mode-I screen with principal tension: KIC needed = %.2f ksi sqrt(in)\n',2*Y*tau*sqrt(pi*a)/1e3)
+fprintf('Shear = %.2f ksi, von Mises = %.2f ksi\n',tau/1e3,driveEquivalent/1e3)
+fprintf('Yield SF = %.2f, mode-I fracture SF = %.2f\n', ...
+    candidate.strength/driveEquivalent,candidate.KIC/(Y*tau*sqrt(pi*a)))
+fprintf('Equivalent-stress fatigue SF = %.2f (target 1.50)\n',candidate.fatigue/driveEquivalent)
+fprintf('Fatigue amplitude needed for SF 1.5 = %.2f ksi\n',1.5*driveEquivalent/1e3)
+fprintf('Allowable equivalent alternating stress = %.2f ksi\n',candidate.fatigue/1.5e3)
+
+% Estimate the handle with rear overhang and square drive before the fillet.
+nominalVolume = (candidate.L+rearOverhang)*candidate.b*candidate.h + driveSide^2*driveHeight;
+nominalWeight = nominalVolume*candidate.rho;
+fprintf('Unfilleted blank: %.3f in^3, %.3f lb, $%.2f\n', ...
+    nominalVolume,nominalWeight,nominalWeight*candidate.price)
 
 fprintf('\nImproved FEM checks (optional inputs)\n')
 fprintf('Peak normal stress = %.3f ksi\n',fem.normal/1e3)

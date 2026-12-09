@@ -51,18 +51,18 @@ Increasing the moment arm increases beam deflection with its square at fixed tor
 
 ### Material and design checks
 
-Aged 18Ni(250) maraging steel is the preliminary candidate because it combines high yield strength with fracture toughness. The room-temperature screening values are 195.3 GPa for Young’s modulus, 0.308 for Poisson’s ratio, 1,696 MPa for yield strength, and 110 MPa√m for fracture toughness. The fatigue strength and the grade and condition used in the final model are pending. [NIST material data, Table 4.2](https://www.govinfo.gov/content/pkg/GOVPUB-C13-7d223297ef99e3640463d317900f95c9/pdf/GOVPUB-C13-7d223297ef99e3640463d317900f95c9.pdf#page=50)
+The candidate is **Maraging steel, 250, maraged at 482°C**, from Granta EduPack Level 3. Its high yield strength and fracture toughness improve the handle’s structural margins, and its lower modulus increases deflection. At room temperature, the selected inputs are **27.3 Mpsi** for Young’s modulus and **0.3165** for Poisson’s ratio. Lower-bound values are **238 ksi** for yield, **245 ksi** for ultimate tensile strength, **109 ksi√in** for fracture toughness, and **120 ksi** for fatigue stress amplitude. The fatigue value is the low end of Granta’s modeled 120–154 ksi range at 100,000 cycles and *R* = −1. The yield criterion uses the yield strength, with 5–6% elongation listed in the record.
 
 | Metric | Beam model | Target |
 | --- | --- | --- |
 | Peak tensile stress (ksi) | 29.63 | — |
-| Load-point deflection (in) | 1.215 | ≥ 1.00 |
-| Static strength factor | 8.30 | ≥ 2.00 |
-| Fracture safety factor | 8.51 | ≥ 2.00 |
-| Fatigue safety factor | Pending | ≥ 1.50 |
+| Load-point deflection (in) | 1.261 | ≥ 1.00 |
+| Static strength factor | 8.03 | ≥ 2.00 |
+| Fracture safety factor | 9.27 | ≥ 2.00 |
+| Fatigue safety factor | 4.05 | ≥ 1.50 |
 {: .torque-results}
 
-The beam margins apply to the handle. A separate square-shaft torsion estimate at 600 in·lbf gives approximately 54.7 ksi shear and 94.7 ksi von Mises stress in the drive. This gives a preliminary drive yield factor of 2.60 and requires at least 142 ksi fully reversed fatigue strength for a 1.5 fatigue factor under the equivalent-stress screening model. The drive root and clamp region require FEM review.
+The handle meets the four analytical targets at the proposed dimensions. A separate square-shaft torsion screen estimates **54.7 ksi shear** and **94.7 ksi equivalent stress** in the 3/8-in drive. The nominal drive yield factor is **2.51**, but its fatigue factor is **1.27**, below 1.50. This screen requires **142.1 ksi** fatigue strength at the estimated drive stress, or an equivalent alternating stress of **80.0 ksi** or less with the Granta lower bound. The fillet can reduce the junction concentration, while the square drive still transmits the full torque. The geometry is suitable for a first FEM iteration. The drive fatigue shortfall needs resolved local stresses and, if torsion governs, a fatigue model or torsion data appropriate to the loading.
 
 [Download the MATLAB calculation script]({{ '/assets/torque_wrench.m' | relative_url }})
 
@@ -79,11 +79,11 @@ The beam margins apply to the handle. A separate square-shaft torsion estimate a
 | Metric | Beam model | FEM | Target |
 | --- | --- | --- | --- |
 | Peak tensile stress (ksi) | 29.63 | Pending | — |
-| Load-point deflection (in) | 1.215 | Pending | ≥ 1.00 |
-| Sensitivity [in/(in·lbf)] | 0.002025 | Pending | — |
-| Static strength factor | 8.30 | Pending | ≥ 2.00 |
-| Fracture safety factor | 8.51 | Pending | ≥ 2.00 |
-| Fatigue safety factor | Pending | Pending | ≥ 1.50 |
+| Load-point deflection (in) | 1.261 | Pending | ≥ 1.00 |
+| Sensitivity [in/(in·lbf)] | 0.002101 | Pending | — |
+| Static strength factor | 8.03 | Pending | ≥ 2.00 |
+| Fracture safety factor | 9.27 | Pending | ≥ 2.00 |
+| Fatigue safety factor | 4.05 | Pending | ≥ 1.50 |
 {: .torque-results}
 
 Sensitivity is the load-point deflection divided by the rated torque of 600 in·lbf.
@@ -92,7 +92,9 @@ Sensitivity is the load-point deflection divided by the rated torque of 600 in·
 
 ### Weight, cost, and material considerations
 
-**Pending Fusion volume and Granta record.** Estimate weight from modeled volume times density and material cost from weight times price per pound. Record recyclability, machinability in the relevant condition, and freshwater corrosion resistance.
+At **0.286 lb/in³** and **$16.40/lb**, the modeled 28-in beam portion is **2.162 lb** and **$35.46** in raw material. Including the rear overhang and square drive gives an unfilleted estimate of **2.205 lb** and **$36.17**. The Fusion volume will refine this estimate. The Granta price range is $15.50–17.30/lb, and the listed machining speed is 10 sfm. Cost and slow machining are trade-offs for the alloy’s strength and toughness.
+
+Granta lists the alloy as recyclable, with no functional recycling and 40% recycled content in current supply. Freshwater corrosion resistance is acceptable and saltwater use is limited.
 
 ### Reflection
 
