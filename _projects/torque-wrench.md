@@ -183,7 +183,7 @@ The comparison uses peak X normal stress and the magnitude of the minimum Z disp
 
 The ductile yield factor uses 238 ksi divided by peak von Mises stress. Both fracture estimates use *K* = 1.12σ√(π*a*) with *a* = 0.04 in and *K*₍IC₎ = 109 ksi√in. The longitudinal estimate extends the beam calculation to FEM. The peak principal tension gives a more demanding crack-opening screen for the applied load. A full reversed-load fracture assessment also needs the opposite-load principal tension and crack orientation.
 
-Under proportional fully reversed loading, the largest absolute longitudinal stress gives the bending-only fatigue factor. With the same 120 ksi fatigue strength, using 99.07 ksi as the equivalent alternating stress gives **1.21**, below 1.50. **Full-wrench fatigue remains unresolved.** Drive torsion, the abrupt support boundary, and bonded contact can influence the local stress and load transfer. Mesh convergence and a dedicated multiaxial fatigue assessment remain open. Handle length leaves the drive torque unchanged, and a larger fillet may have limited effect at the clamp boundary.
+Under proportional fully reversed loading, the largest absolute longitudinal stress gives the bending-only fatigue factor. With the same 120 ksi fatigue strength, using 99.07 ksi as the equivalent alternating stress gives 1.21. Drive torsion, the abrupt support boundary, and bonded contact can influence the local stress and load transfer. Mesh convergence and a dedicated multiaxial fatigue assessment remain open. Handle length leaves the drive torque unchanged, and a larger fillet may have limited effect at the clamp boundary.
 
 ### Weight, cost, and material considerations
 
