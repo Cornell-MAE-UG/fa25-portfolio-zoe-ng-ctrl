@@ -70,9 +70,23 @@ The beam assumes a perfectly fixed section at the drive center. In ANSYS, the su
 
 ### CAD and dimensions
 
-**Pending dimensioned Fusion screenshots.** The preliminary design uses a 28.00-in moment arm, a 0.450-in handle width, and a 0.600-in thickness. The 0.375-in square drive protrudes 0.500 in, with a proposed 0.030-in root fillet and a 0.400-in clamped region.
+The Fusion model has a 28.30-in overall handle length and a 28.00-in moment arm. The drive center is 0.30 in from the rear end. The handle is 0.45 in wide and 0.60 in thick. The 0.375 × 0.375-in square drive protrudes 0.50 in, with an upper 0.40-in clamped section, a lower 0.10-in free section, and a 0.03-in root fillet.
 
-Increasing the moment arm increases beam deflection with its square at fixed torque. Increasing the thickness reduces nominal bending stress. Together these changes increase deflection while reducing nominal handle stress from 35.56 to 29.63 ksi. The longer handle requires more working clearance.
+At fixed torque, deflection scales with the square of the moment arm. Increasing thickness at constant width lowers nominal handle stress from 35.56 to 29.63 ksi. The fillet smooths the junction to reduce local stress concentration. The longer handle requires more working clearance.
+
+<figure class="mb-3">
+  <a href="{{ '/assets/images/wrenchCAD.png' | relative_url }}">
+    <img class="img-fluid w-100" src="{{ '/assets/images/wrenchCAD.png' | relative_url }}" alt="Isometric view of the Fusion wrench model." loading="lazy">
+  </a>
+  <figcaption class="small mt-2">Figure 4. Isometric view of the Fusion wrench model.</figcaption>
+</figure>
+
+<figure class="mb-3">
+  <a href="{{ '/assets/images/TorqueWrenchDrawing.png' | relative_url }}">
+    <img class="img-fluid w-100" src="{{ '/assets/images/TorqueWrenchDrawing.png' | relative_url }}" alt="Engineering drawing with dimensions in inches and enlarged drive detail. Select the drawing for full resolution." loading="lazy">
+  </a>
+  <figcaption class="small mt-2">Figure 5. Engineering drawing with dimensions in inches and enlarged drive detail. Select the drawing for full resolution.</figcaption>
+</figure>
 
 ### Material and design checks
 
@@ -87,37 +101,93 @@ The candidate is **Maraging steel, 250, maraged at 482°C**, from Granta EduPack
 | Fatigue safety factor | 4.05 | ≥ 1.50 |
 {: .torque-results}
 
-The handle meets the four analytical targets at the proposed dimensions. A separate square-shaft torsion screen estimates **54.7 ksi shear** and **94.7 ksi equivalent stress** in the 3/8-in drive. The nominal drive yield factor is **2.51**, but its fatigue factor is **1.27**, below 1.50. This screen requires **142.1 ksi** fatigue strength at the estimated drive stress, or an equivalent alternating stress of **80.0 ksi** or less with the Granta lower bound. The fillet can reduce the junction concentration, while the square drive still transmits the full torque. The geometry is suitable for a first FEM iteration. The drive fatigue shortfall needs resolved local stresses and, if torsion governs, a fatigue model or torsion data appropriate to the loading.
+The handle meets all four analytical targets. A separate torsion model estimates 54.7 ksi shear and 94.7 ksi equivalent stress in the 3/8-in square drive. Its fatigue factor of 1.27 flags the drive for closer FEM review.
 
 [Download the MATLAB calculation script]({{ '/assets/torque_wrench.m' | relative_url }})
 
 ### FEM loading and boundary conditions
 
-**Pending annotated ANSYS setup image.** Apply 21.429 lbf across the handle at the load face 28.00 in from the drive center. Fix the upper 0.400 in of the square drive as specified in the assignment.
+The linear-elastic ANSYS static model used Maraging Steel 250 (*E* = 27.30 Mpsi, *ν* = 0.3165) and the default program-controlled mesh. ANSYS joined the two solid bodies with automatically generated bonded contact. The upper 0.40 in of the drive was fixed. A 21.429-lbf (95.32-N) force acted on the handle end face in global −Z, 28.00 in from the drive center. The handle runs along global X.
+
+<figure class="mb-3">
+  <a href="{{ '/assets/images/improvedBC.png' | relative_url }}">
+    <img class="img-fluid w-100" src="{{ '/assets/images/improvedBC.png' | relative_url }}" alt="Fixed support on the upper drive (A) and transverse end-face force (B)." loading="lazy">
+  </a>
+  <figcaption class="small mt-2">Figure 6. Fixed support on the upper drive (A) and transverse end-face force (B).</figcaption>
+</figure>
 
 ### FEM stress contours
 
-**Pending maximum principal stress contour and peak-location detail.** Include the stress scale and units.
+<figure class="mb-3">
+  <a href="{{ '/assets/images/improvednormalstress.png' | relative_url }}">
+    <img class="img-fluid w-100" src="{{ '/assets/images/improvednormalstress.png' | relative_url }}" alt="Longitudinal X normal stress ranges from −30.93 to 35.70 ksi." loading="lazy">
+  </a>
+  <figcaption class="small mt-2">Figure 7. Longitudinal X normal stress ranges from −30.93 to 35.70 ksi.</figcaption>
+</figure>
+
+<figure class="mb-3">
+  <a href="{{ '/assets/images/improvednormalstresszoom.png' | relative_url }}">
+    <img class="img-fluid w-100" src="{{ '/assets/images/improvednormalstresszoom.png' | relative_url }}" alt="Longitudinal tensile stress peaks near the drive-to-handle junction." loading="lazy">
+  </a>
+  <figcaption class="small mt-2">Figure 8. Longitudinal tensile stress peaks near the drive-to-handle junction.</figcaption>
+</figure>
+
+<figure class="mb-3">
+  <a href="{{ '/assets/images/improveddeformation.png' | relative_url }}">
+    <img class="img-fluid w-100" src="{{ '/assets/images/improveddeformation.png' | relative_url }}" alt="Total deformation ranges from zero at the support to 1.31382 in at the loaded end." loading="lazy">
+  </a>
+  <figcaption class="small mt-2">Figure 9. Total deformation ranges from zero at the support to 1.31382 in at the loaded end.</figcaption>
+</figure>
+
+<figure class="mb-3">
+  <a href="{{ '/assets/images/improvedvonmises.png' | relative_url }}">
+    <img class="img-fluid w-100" src="{{ '/assets/images/improvedvonmises.png' | relative_url }}" alt="The peak equivalent von Mises stress is 99.07 ksi." loading="lazy">
+  </a>
+  <figcaption class="small mt-2">Figure 10. The peak equivalent von Mises stress is 99.07 ksi.</figcaption>
+</figure>
+
+<figure class="mb-3">
+  <a href="{{ '/assets/images/vonmisescloseup.png' | relative_url }}">
+    <img class="img-fluid w-100" src="{{ '/assets/images/vonmisescloseup.png' | relative_url }}" alt="Equivalent stress peaks near the fixed-to-free boundary on the drive, above the root fillet." loading="lazy">
+  </a>
+  <figcaption class="small mt-2">Figure 11. Equivalent stress peaks near the fixed-to-free boundary on the drive, above the root fillet.</figcaption>
+</figure>
+
+<figure class="mb-3">
+  <a href="{{ '/assets/images/improvedprincipalstress.png' | relative_url }}">
+    <img class="img-fluid w-100" src="{{ '/assets/images/improvedprincipalstress.png' | relative_url }}" alt="Maximum principal stress reaches 66.04 ksi under the applied load." loading="lazy">
+  </a>
+  <figcaption class="small mt-2">Figure 12. Maximum principal stress reaches 66.04 ksi under the applied load.</figcaption>
+</figure>
 
 ### FEM results and requirements
 
-| Metric | Beam model | FEM | Target |
+| Metric | Beam model | FEM | Difference |
 | --- | --- | --- | --- |
-| Peak tensile stress (ksi) | 29.63 | Pending | — |
-| Load-point deflection (in) | 1.261 | Pending | ≥ 1.00 |
-| Sensitivity [in/(in·lbf)] | 0.002101 | Pending | — |
-| Static strength factor | 8.03 | Pending | ≥ 2.00 |
-| Fracture safety factor | 9.27 | Pending | ≥ 2.00 |
-| Fatigue safety factor | 4.05 | Pending | ≥ 1.50 |
+| Peak longitudinal stress (ksi) | 29.63 | 35.70 | +20.5% |
+| Load-point deflection (in) | 1.261 | 1.31370 | +4.2% |
+| Sensitivity [in/(in·lbf)] | 0.002101 | 0.002190 | +4.2% |
 {: .torque-results}
 
-Sensitivity is the load-point deflection divided by the rated torque of 600 in·lbf.
+The comparison uses peak X normal stress and the magnitude of the minimum Z displacement (−1.31370 in). Sensitivity is the load-point deflection divided by 600 in·lbf. Compared with the baseline FEM, peak longitudinal normal stress fell **72.9%** and load-direction deflection reached **2.84 times** the baseline. The two models combine changes in length, thickness, material, and junction geometry, so the comparison cannot isolate the effect of the fillet.
 
-**Pending redesign comparison.** Report the difference from the beam model for stress and displacement. Check static strength using the resolved peak von Mises stress, fracture using tension normal to the assumed crack, and fatigue using the reversed-load stress amplitude. Record the governing location for each check.
+| Check | FEM-based result | Target |
+| --- | --- | --- |
+| Load-point deflection | 1.31370 in · Meets | ≥ 1.00 in |
+| Ductile yield, von Mises | 2.40 · Meets | ≥ 2.00 |
+| Edge crack, longitudinal stress | 7.69 · Meets in screen | ≥ 2.00 |
+| Edge crack, principal tension | 4.16 · Meets in screen | ≥ 2.00 |
+| Fatigue, longitudinal bending | 3.36 · Meets in screen | ≥ 1.50 |
+| Fatigue, equivalent stress | 1.21 · Below target | ≥ 1.50 |
+{: .torque-results}
+
+The ductile yield factor uses 238 ksi divided by peak von Mises stress. Both fracture estimates use *K* = 1.12σ√(π*a*) with *a* = 0.04 in and *K*₍IC₎ = 109 ksi√in. The longitudinal estimate extends the beam calculation to FEM. The peak principal tension gives a more demanding crack-opening screen for the applied load. A full reversed-load fracture assessment also needs the opposite-load principal tension and crack orientation.
+
+Under proportional fully reversed loading, the largest absolute longitudinal stress gives the bending-only fatigue factor. With the same 120 ksi fatigue strength, using 99.07 ksi as the equivalent alternating stress gives **1.21**, below 1.50. **Full-wrench fatigue remains unresolved.** Drive torsion, the abrupt support boundary, and bonded contact can influence the local stress and load transfer. Mesh convergence and a dedicated multiaxial fatigue assessment remain open. Handle length leaves the drive torque unchanged, and a larger fillet may have limited effect at the clamp boundary.
 
 ### Weight, cost, and material considerations
 
-At **0.286 lb/in³** and **$16.40/lb**, the modeled 28-in beam portion is **2.162 lb** and **$35.46** in raw material. Including the rear overhang and square drive gives an unfilleted estimate of **2.205 lb** and **$36.17**. The Fusion volume will refine this estimate. The Granta price range is $15.50–17.30/lb, and the listed machining speed is 10 sfm. Cost and slow machining are trade-offs for the alloy’s strength and toughness.
+The Fusion volume is **7.712 in³**. At **0.286 lb/in³** and **$16.40/lb**, the estimated weight is **2.206 lb** and the raw material cost is **$36.17**. The Granta price range is $15.50–17.30/lb and the listed machining speed is 10 sfm. Cost and slow machining are trade-offs for the alloy’s strength and toughness.
 
 Granta lists the alloy as recyclable, with no functional recycling and 40% recycled content in current supply. Freshwater corrosion resistance is acceptable and saltwater use is limited.
 
@@ -127,5 +197,3 @@ Granta lists the alloy as recyclable, with no functional recycling and 40% recyc
 2. I would need to learn how to specify the drive fit and tolerances, select a practical machining and heat-treatment sequence, and validate calibration and fatigue life. I would also need supplier quotes and production time estimates to set a realistic cost.
 3. I would consult torque-tool test standards through the library, discuss tolerances and sequencing with a machinist and heat-treatment supplier, and work with a test lab to validate a prototype on calibrated equipment.
 4. A material record and a beam model are useful starting points, but measured performance depends on the geometry, processing, and use conditions. I plan to keep learning through prototype tests, design reviews, and reviewing the standards that govern my work.
-
-**Before publishing:** Confirm the reflection reflects my own experience and add collaborator credit if applicable.

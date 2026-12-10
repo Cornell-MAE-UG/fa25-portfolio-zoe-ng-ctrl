@@ -17,13 +17,14 @@ candidate = struct('name',"Maraging steel, 250, maraged at 482 C", ...
     'L',28,'h',0.45,'b',0.60,'E',27.3e6,'nu',0.3165, ...
     'strength',238e3,'KIC',109e3,'fatigue',120e3,'rho',0.286,'price',16.40);
 driveSide = 0.375;
-driveHeight = 0.500;
-rearOverhang = 0.300;
-% Optional converged FEM results for the improved design. Use global peaks.
-% For proportional reversal, fatigueEq may be set to the von Mises peak
-% as a first-pass equivalent alternating stress for a ductile alloy.
-fem = struct('delta',NaN,'normal',NaN,'strengthStress',NaN, ...
-    'fatigueEq',NaN,'crackOpening',NaN,'volume',NaN);
+% Recorded FEM and CAD results apply to the simulated 28 x 0.45 x 0.60 in
+% design, independent of any later edits to the beam-model inputs.
+psiPerMPa = 145.03773773;
+mmPerIn = 25.4;
+fem = struct('directionalMin',-33.368/mmPerIn, 'totalMax',33.371/mmPerIn, ...
+    'totalMin',0, 'normalMax',246.13*psiPerMPa, 'normalMin',-213.26*psiPerMPa, ...
+    'principalMax',455.36*psiPerMPa, 'vonMisesMax',683.07*psiPerMPa, ...
+    'volume',7.712);
 
 for d = [baseline candidate]
     assert(all([d.L d.h d.b d.E] > 0), 'Dimensions and E must be positive.')
@@ -32,14 +33,15 @@ for d = [baseline candidate]
     sigma = T*(d.h/2)/I;
     delta = F*d.L^3/(3*d.E*I);
     K = Y*sigma*sqrt(pi*a);
-    lb = d.rho*d.L*d.h*d.b;
     fprintf('\n%s\n',d.name)
     fprintf('F = %.4f lbf, I = %.7f in^4\n',F,I)
     fprintf('Nominal stress = %.3f ksi, K = %.3f ksi sqrt(in)\n',sigma/1e3,K/1e3)
     fprintf('Load-point deflection = %.4f in, sensitivity = %.6f in/(in-lbf)\n',delta,delta/T)
     reportChecks(delta,sigma,sigma,K,d)
-    fprintf('Handle-only estimate: %.3f lb, $%.2f\n',lb,lb*d.price)
 end
+baselineWeight = baseline.rho*baseline.L*baseline.h*baseline.b;
+fprintf('\nBaseline handle-only estimate: %.3f lb, $%.2f\n', ...
+    baselineWeight,baselineWeight*baseline.price)
 
 % Independent rough drive check: Saint-Venant torsion of a square shaft.
 % This omits junction, short-drive and clamp effects.
@@ -53,18 +55,26 @@ fprintf('Equivalent-stress fatigue SF = %.2f (target 1.50)\n',candidate.fatigue/
 fprintf('Fatigue amplitude needed for SF 1.5 = %.2f ksi\n',1.5*driveEquivalent/1e3)
 fprintf('Allowable equivalent alternating stress = %.2f ksi\n',candidate.fatigue/1.5e3)
 
-% Estimate the handle with rear overhang and square drive before the fillet.
-nominalVolume = (candidate.L+rearOverhang)*candidate.b*candidate.h + driveSide^2*driveHeight;
-nominalWeight = nominalVolume*candidate.rho;
-fprintf('Unfilleted blank: %.3f in^3, %.3f lb, $%.2f\n', ...
-    nominalVolume,nominalWeight,nominalWeight*candidate.price)
-
-fprintf('\nImproved FEM checks (optional inputs)\n')
-fprintf('Peak normal stress = %.3f ksi\n',fem.normal/1e3)
-reportChecks(fem.delta,fem.strengthStress,fem.fatigueEq, ...
-    Y*fem.crackOpening*sqrt(pi*a),candidate)
-fprintf('CAD-based mass = %.3f lb, material cost = $%.2f\n', ...
-    fem.volume*candidate.rho,fem.volume*candidate.rho*candidate.price)
+fprintf('\nRecorded improved FEM (default mesh)\n')
+fprintf('Total deformation range = %.5f to %.5f in, minimum Z = %.5f in\n', ...
+    fem.totalMin,fem.totalMax,fem.directionalMin)
+fprintf('Longitudinal stress range = %.3f to %.3f ksi\n', ...
+    fem.normalMin/1e3,fem.normalMax/1e3)
+fprintf('Maximum principal stress = %.3f ksi, peak von Mises = %.3f ksi\n', ...
+    fem.principalMax/1e3,fem.vonMisesMax/1e3)
+deflection = abs(fem.directionalMin);
+fprintf('Sensitivity = %.6f in/(in-lbf)\n',deflection/600)
+crackFactor = Y*sqrt(pi*a);
+longitudinalAmplitude = max(abs([fem.normalMin,fem.normalMax]));
+fprintf('Longitudinal edge-crack SF = %.2f, bending-only fatigue SF = %.2f\n', ...
+    candidate.KIC/(crackFactor*longitudinalAmplitude),candidate.fatigue/longitudinalAmplitude)
+fprintf('Principal-tension fracture screen uses the reported load sign.\n')
+fprintf('Equivalent fatigue screen assumes proportional stress reversal.\n')
+reportChecks(deflection,fem.vonMisesMax,fem.vonMisesMax, ...
+    crackFactor*fem.principalMax,candidate)
+cadWeight = fem.volume*candidate.rho;
+fprintf('Fusion volume = %.3f in^3, weight = %.3f lb, material cost = $%.2f\n', ...
+    fem.volume,cadWeight,cadWeight*candidate.price)
 
 function reportChecks(delta,strengthStress,fatigueStress,K,d)
     values = [delta, d.strength/strengthStress, d.KIC/K, d.fatigue/fatigueStress];
