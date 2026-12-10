@@ -29,17 +29,42 @@ The handle-only estimate is 1.044 lb and $6.26 in raw material. The assignment�
 
 ### Baseline finite element results
 
-**Pending baseline ANSYS solve.** Add stress and load-direction displacement plots with units, a peak stress marker, and the load-point probe location.
+I ran a linear-elastic static structural analysis in ANSYS using the supplied baseline CAD, M42 steel (*E* = 32.0 Mpsi, *ν* = 0.29), and the default program-controlled mesh. I fixed nine faces on the upper 0.4 in of the square drive and applied 37.50 lbf (166.81 N) to the handle end face in global X.
 
-| Metric | Beam model | FEM | Difference (%) |
-| --- | --- | --- | --- |
-| Peak tensile stress (ksi) | 35.56 | Pending | Pending |
-| Load-point deflection (in) | 0.4214 | Pending | Pending |
-{: .torque-results}
+The global Z normal stress ranged from **−113.94 ksi to 131.68 ksi**, with the tensile peak on the wrench body at the drive-to-handle junction. The maximum principal stress was **166.08 ksi**. At the loaded end, the maximum total deformation was **0.46303 in** and the maximum X displacement was **0.46295 in**. The two are nearly identical because the handle moves predominantly in the force direction.
+
+<figure class="mb-3">
+  <a href="{{ '/assets/images/normalstresszoomout.png' | relative_url }}">
+    <img class="img-fluid w-100" src="{{ '/assets/images/normalstresszoomout.png' | relative_url }}" alt="ANSYS global Z normal stress contour across the baseline wrench, with a 907.9 MPa peak near the drive." loading="lazy">
+  </a>
+  <figcaption class="small mt-2">Figure 1. Global Z normal stress across the baseline wrench. The legend is in MPa.</figcaption>
+</figure>
+
+<figure class="mb-3">
+  <a href="{{ '/assets/images/normalstress.png' | relative_url }}">
+    <img class="img-fluid w-100" src="{{ '/assets/images/normalstress.png' | relative_url }}" alt="Close-up of the baseline drive-to-handle junction, with the tensile stress peak marked on the wrench body." loading="lazy">
+  </a>
+  <figcaption class="small mt-2">Figure 2. Close-up of the drive-to-handle junction, where Z normal stress peaks at 131.68 ksi.</figcaption>
+</figure>
+
+<figure class="mb-3">
+  <a href="{{ '/assets/images/totaldeformation.png' | relative_url }}">
+    <img class="img-fluid w-100" src="{{ '/assets/images/totaldeformation.png' | relative_url }}" alt="ANSYS total deformation contour with a maximum of 11.761 mm at the loaded end." loading="lazy">
+  </a>
+  <figcaption class="small mt-2">Figure 3. Total deformation peaks at 0.46303 in at the loaded end. The legend is in mm.</figcaption>
+</figure>
 
 ### Comparison of beam and FEM results
 
-**Pending baseline results and peak location.** The beam model assumes a perfectly built-in section at the drive center and omits drive torsion and the three-dimensional junction. Compare the FEM tensile peak and its location with the nominal beam stress. Use the stress at a straight handle section as a second check. The extended drive and clamp can affect the effective compliance, so compare displacement at the load location in the force direction.
+| Metric | Beam model | FEM | Difference |
+| --- | --- | --- | --- |
+| Peak Z normal stress (ksi) | 35.56 | 131.68 | +270.3% |
+| X deflection at load point (in) | 0.4214 | 0.46295 | +9.9% |
+{: .torque-results}
+
+Differences are relative to the beam predictions. The uniform cantilever predicts nominal bending stress, while the three-dimensional junction concentrates stress where the square drive meets the wrench body. That local peak may be mesh-sensitive. Mesh convergence has yet to be established.
+
+The beam assumes a perfectly fixed section at the drive center. In ANSYS, the support acts on the upper drive faces, leaving the lower drive and junction free to deform. This added compliance and the actual geometry help explain the higher end deflection. Both calculations fall below the 1.00-in target.
 
 ## Improved design
 
