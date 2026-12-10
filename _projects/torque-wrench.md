@@ -2,7 +2,7 @@
 layout: project
 title: Torque Wrench Redesign
 description: Beam analysis, material selection, and finite element analysis for MAE 3270
-image:
+image: /assets/images/improvednormalstresszoom.png
 technologies: MATLAB, Autodesk Fusion, ANSYS
 ---
 
